@@ -5,7 +5,7 @@ import { FiShield, FiTag, FiPhone, FiLayers, FiSliders, FiUsers, FiMail, FiChevr
 import Hero from '../components/Hero.jsx';
 import Seo from '../components/Seo.jsx';
 import ProjectEstimator from '../components/ProjectEstimator.jsx';
-import FeatureCards from '../components/FeatureCards.jsx'; // added
+import FloatingCards from '../components/FloatingCards.jsx'; // replaces FeatureCards
 import { CardVisual, pickVisual } from '../components/ServiceVisuals.jsx';
 import { Reveal, Stagger } from '../components/motion/Reveal.jsx';
 import { useContent } from '../api.js';
@@ -62,8 +62,8 @@ export default function Home() {
         </Stagger>
       </section>
 
-      {/* Power your business: four tall cards */}
-      <FeatureCards />
+      {/* Floating cards (includes the link to /products) */}
+      <FloatingCards />
 
       {/* Services */}
       <section className="bg-paper py-20">

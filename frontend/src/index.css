@@ -13,6 +13,25 @@
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-accent bg-accent px-6 py-3 font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-accent2 hover:shadow-md; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3 font-semibold text-ink transition hover:bg-paper; }
   .field { @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 outline-none transition focus:border-cobalt; }
+
+  /* floating homepage cards */
+  .float-card {
+    @apply rounded-lg border bg-white p-7 text-left;
+    border-color: #E6E6E6;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.08);
+    animation: float 4s ease-in-out infinite;
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+  .float-card:hover {
+    animation-play-state: paused;
+    border-color: #C8C8C8;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.14);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 /* ---- Microsoft-style look on every page ---- */
