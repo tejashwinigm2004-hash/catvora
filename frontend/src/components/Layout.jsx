@@ -10,7 +10,7 @@ import SitePopups from './SitePopups.jsx';
 import { CONFIG } from '../config.js';
 import { useAuth } from '../auth.jsx';
 
-const links = [['/', 'Home'], ['/services', 'Services'], ['/about', 'About'], ['/contact', 'Contact us']];
+const links = [['/', 'Home'], ['/services', 'Services'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact us']];
 const openBooking = () => window.dispatchEvent(new Event('open-booking'));
 
 function ScrollToTop() {
