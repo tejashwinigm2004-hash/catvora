@@ -42,8 +42,11 @@ export default function Home() {
       {/* Full-screen advertisement video */}
       <Hero />
 
+      {/* Sunset scroll: colours change as you go down */}
+      <div style={{ background: 'linear-gradient(180deg, #fff8e7 0%, #ffe3b8 20%, #ffc7a1 40%, #ffb3ad 60%, #e9b8d4 80%, #c9bdf0 100%)' }}>
+
       {/* Quick links */}
-      <section className="border-b border-black/10 bg-paper">
+      <section className="border-b border-black/10">
         <Stagger className={`${wrap} grid grid-cols-1 gap-2 py-5 sm:grid-cols-3`}>
           {quick.map(([Icon, t, to]) => (
             <div key={t}>
@@ -61,7 +64,7 @@ export default function Home() {
       <FloatingCards />
 
       {/* Why choose us: three equal cards */}
-      <section className="bg-mist py-20">
+      <section className="py-20">
         <div className={wrap}>
           <Reveal>
             <Eyebrow>Why CATVORA</Eyebrow>
@@ -86,7 +89,7 @@ export default function Home() {
       </section>
 
       {/* Numbers */}
-      <section className="bg-paper">
+      <section className="">
         <Stagger className={`${wrap} grid grid-cols-2 gap-8 py-14 md:grid-cols-4`}>
           {stats.map(([n, suf, l]) => (
             <div key={l}>
@@ -98,7 +101,7 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section className="bg-paper py-20">
+      <section className="py-20">
         <div className={wrap}>
           <Reveal><Eyebrow>Our process</Eyebrow><h2 className="mt-2 text-3xl sm:text-4xl">How we work</h2></Reveal>
           <Stagger className="mt-10 grid gap-8 md:grid-cols-4" gap={0.12}>
@@ -116,7 +119,7 @@ export default function Home() {
       </section>
 
       {/* About: wide panel */}
-      <section className="bg-mist py-20">
+      <section className="py-20">
         <div className={wrap}>
           <Reveal>
             <div className="grid items-center gap-10 rounded-lg bg-leaf p-8 md:grid-cols-2 md:p-14">
@@ -143,7 +146,7 @@ export default function Home() {
       </section>
 
       {/* Contact call-to-action */}
-      <section className="bg-paper px-5 py-20 text-center">
+      <section className="px-5 py-20 text-center">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
           <h2 className="mx-auto mt-2 max-w-2xl text-3xl sm:text-4xl">Tell us what you want to improve</h2>
@@ -154,6 +157,7 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+      </div>
     </>
   );
 }

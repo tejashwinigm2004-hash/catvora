@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import GlassShatter from './GlassShatter.jsx';
 
 const cards = [
   { icon: '🤖', title: 'AI Agent Development', text: 'Custom AI agents that handle tasks, answer customers and automate your work.' },
@@ -14,7 +15,7 @@ export default function FloatingCards() {
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c, i) => {
           const inner = (
-            <div className="float-card h-full" style={{ animationDelay: `${i * 0.4}s` }}>
+            <GlassShatter className="float-card h-full" style={{ animationDelay: `${i * 0.4}s` }}>
               <div className="text-4xl">{c.icon}</div>
               <h3 className="mb-1 mt-3 text-lg">{c.title}</h3>
               <p className="text-sm text-ink/70">{c.text}</p>
@@ -28,7 +29,7 @@ export default function FloatingCards() {
                   Book a call
                 </button>
               )}
-            </div>
+            </GlassShatter>
           );
           return c.link ? (
             <Link key={c.title} to={c.link} className="block">{inner}</Link>
