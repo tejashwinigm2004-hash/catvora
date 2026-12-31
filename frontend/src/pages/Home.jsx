@@ -1,19 +1,15 @@
 import { useNavigate } from 'react-router-dom';
 import CountUp from 'react-countup';
 import { FaWhatsapp } from 'react-icons/fa';
-import { FiShield, FiTag, FiPhone, FiLayers, FiSliders, FiUsers, FiMail, FiChevronRight } from 'react-icons/fi';
+import { FiShield, FiTag, FiPhone, FiLayers, FiUsers, FiMail } from 'react-icons/fi';
 import Hero from '../components/Hero.jsx';
 import Seo from '../components/Seo.jsx';
-import ProjectEstimator from '../components/ProjectEstimator.jsx';
 import FloatingCards from '../components/FloatingCards.jsx'; // replaces FeatureCards
-import { CardVisual, pickVisual } from '../components/ServiceVisuals.jsx';
 import { Reveal, Stagger } from '../components/motion/Reveal.jsx';
-import { useContent } from '../api.js';
 import { CONFIG } from '../config.js';
 
 const quick = [
   [FiLayers, 'Our services', '/services'],
-  [FiSliders, 'Get an estimate', '/#estimate'],
   [FiUsers, 'About us', '/about'],
   [FiMail, 'Contact us', '/contact'],
 ];
@@ -35,7 +31,6 @@ const Eyebrow = ({ children }) => (
 );
 
 export default function Home() {
-  const { services } = useContent();
   const go = useNavigate();
   const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hi CATVORA, I would like to know more about your services.')}`;
   const wrap = 'mx-auto max-w-6xl px-5';
@@ -49,7 +44,7 @@ export default function Home() {
 
       {/* Quick links */}
       <section className="border-b border-black/10 bg-paper">
-        <Stagger className={`${wrap} grid grid-cols-2 gap-2 py-5 md:grid-cols-4`}>
+        <Stagger className={`${wrap} grid grid-cols-1 gap-2 py-5 sm:grid-cols-3`}>
           {quick.map(([Icon, t, to]) => (
             <div key={t}>
               <button onClick={() => go(to)}
@@ -64,37 +59,6 @@ export default function Home() {
 
       {/* Floating cards (includes the link to /products) */}
       <FloatingCards />
-
-      {/* Services */}
-      <section className="bg-paper py-20">
-        <div className={wrap}>
-          <Reveal>
-            <Eyebrow>What we do</Eyebrow>
-            <h2 className="mt-2 max-w-2xl text-3xl sm:text-4xl">Everything your business needs to run and grow on technology</h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 lg:grid-cols-6">
-            {services.map((s, i) => {
-              const Visual = pickVisual(s.title);
-              return (
-                <Reveal key={s._id} delay={(i % 3) * 0.08} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
-                  <div className="group flex h-full flex-col overflow-hidden rounded-lg bg-leaf transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                    <CardVisual><Visual /></CardVisual>
-                    <div className="flex flex-1 flex-col p-6">
-                      <h3 className="text-2xl">{s.title}</h3>
-                      <p className="mt-2 flex-1 text-ink/70">{s.summary}</p>
-                      <button onClick={() => go(`/contact?service=${encodeURIComponent(s.title)}`)}
-                        className="mt-5 inline-flex items-center gap-1 self-start font-semibold text-cobalt hover:underline">
-                        Request a quote <FiChevronRight />
-                      </button>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-          <Reveal><button className="btn mt-8" onClick={() => go('/services')}>View all services</button></Reveal>
-        </div>
-      </section>
 
       {/* Why choose us: three equal cards */}
       <section className="bg-mist py-20">
@@ -132,9 +96,6 @@ export default function Home() {
           ))}
         </Stagger>
       </section>
-
-      {/* Planner: the unique feature */}
-      <div id="estimate" className="scroll-mt-20 bg-mist"><ProjectEstimator /></div>
 
       {/* Process */}
       <section className="bg-paper py-20">
