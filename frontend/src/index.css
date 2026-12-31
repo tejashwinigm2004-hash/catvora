@@ -3,8 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-paper font-sans text-ink antialiased; }
-  h1, h2, h3 { @apply font-display font-semibold tracking-tight; }
+  /* bigger text on every page */
+  html { font-size: 112.5%; }
+  body { @apply bg-paper font-sans text-ink antialiased; color: #202124; }
+  h1, h2 { @apply font-display font-normal tracking-tight; }
+  h3 { @apply font-display font-semibold tracking-tight; }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-ink; }
 }
 
@@ -48,6 +51,16 @@ section.bg-white { background-color: #F2F2F2; }
 
 /* smaller, cleaner corners on cards and panels */
 .rounded-3xl, .rounded-2xl { border-radius: 0.5rem; }
+
+/* ---- Google-style font and colors ---- */
+body, h1, h2, h3, button, input, textarea, .font-sans, .font-display {
+  font-family: "Google Sans", Arial, sans-serif;
+}
+
+.blue   { color: #4285F4; }
+.red    { color: #EA4335; }
+.green  { color: #34A853; }
+.orange { color: #E37400; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

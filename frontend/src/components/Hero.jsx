@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom';
 
-// Background pictures: public/hero.jpg and public/hero2.jpg
+// Background pictures in the public folder. Match these names and endings exactly.
 const slides = [
-  { image: '/hero.jpg', title: 'Software built around your business', text: 'Custom web and business software that fits how your team works.', button: 'Our services', to: '/services' },
-  { image: '/hero2.jpg', title: 'Networks you can rely on', text: 'Reliable, secure office and enterprise networks.', button: 'Contact us', to: '/contact' },
-  { image: '/hero.jpg', title: 'Grow with AI and data', text: 'AI data solutions that turn into measurable growth.', button: 'About us', to: '/about' },
+  { image: '/hero.jpg', title: <><span className="blue">Software</span> built around your business</>, text: 'Custom web and business software that fits how your team works.', button: 'Our services', to: '/services' },
+  { image: '/hero2.jpg', title: <><span className="green">Networks</span> you can rely on</>, text: 'Reliable, secure office and enterprise networks.', button: 'Contact us', to: '/contact' },
+  { image: '/slide3.png', title: <>Grow with <span className="orange">AI and data</span></>, text: 'AI data solutions that turn into measurable growth.', button: 'About us', to: '/about' },
 ];
 
 // Each slide stays about 4 seconds, then moves left in 1 second. Total loop: 15s.
@@ -49,7 +49,7 @@ export default function Hero() {
                 style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url(${s.image})` }}
               />
               <div className="relative max-w-3xl">
-                <h1 className="text-3xl font-semibold leading-tight sm:text-5xl lg:text-6xl">{s.title}</h1>
+                <h1 className="text-3xl font-normal leading-tight sm:text-5xl lg:text-6xl">{s.title}</h1>
                 <p className="mt-4 text-base text-white/85 sm:text-xl">{s.text}</p>
                 <button
                   type="button"
