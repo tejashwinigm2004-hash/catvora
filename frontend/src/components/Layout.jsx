@@ -1,3 +1,4 @@
+import ChatWidget from './ChatWidget.jsx';
 import { useState, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { FiMenu, FiX, FiPhoneCall, FiArrowUp, FiUser, FiInstagram, FiMail, FiSettings } from 'react-icons/fi';
@@ -183,6 +184,7 @@ export default function Layout() {
       <SitePopups />
       <ScrollToTop />
       <PageMotion />
+      <ChatWidget />
     </>
   );
 }

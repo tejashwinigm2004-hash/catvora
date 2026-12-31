@@ -8,6 +8,7 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import routes from './routes.js';
+import aiRoutes from './ai.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -46,8 +47,16 @@ app.use(
 
 // Open https://catvora.onrender.com/health to confirm this version is live
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, version: 'cors-fix-v4', allowedOrigins });
+  res.json({ ok: true, version: 'ai-chat-v1', allowedOrigins });
 });
+
+// AI chat: tighter limit (30 messages per visitor per hour)
+const aiLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 30,
+  message: { message: 'You have sent a lot of messages. Please try again later or book a call.' },
+});
+app.use(['/api/ai', '/ai'], aiLimiter, aiRoutes);
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 });
 
