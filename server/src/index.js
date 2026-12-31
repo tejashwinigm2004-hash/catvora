@@ -16,6 +16,8 @@ app.set('trust proxy', 1);
 const allowedOrigins = [
   'http://localhost:5173',
   'https://catvora.vercel.app',
+  'https://veyranta.in',
+  'https://www.veyranta.in',
   ...(process.env.CLIENT_URL || '')
     .split(',')
     .map((s) => s.trim().replace(/\/$/, ''))
@@ -44,7 +46,7 @@ app.use(
 
 // Open https://catvora.onrender.com/health to confirm this version is live
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, version: 'cors-fix-v3', allowedOrigins });
+  res.json({ ok: true, version: 'cors-fix-v4', allowedOrigins });
 });
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 });
